@@ -1,0 +1,312 @@
+/* SoulBound: Alchemy Survivors — mobile-first stylesheet */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg-deep: #0b0a1a;
+  --bg-mid: #1a1530;
+  --neon-teal: #5fffe0;
+  --neon-orange: #ff8a3d;
+  --neon-pink: #ff5dbe;
+  --neon-violet: #9d6bff;
+  --hp: #ff5b6b;
+  --xp: #5fffe0;
+  --text: #f4f1ff;
+  --muted: #9a93b8;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: radial-gradient(circle at 50% 40%, #1d1840 0%, #0b0a1a 70%);
+  image-rendering: pixelated;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Joystick ---------- */
+.joystick {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 24px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(95,255,224,0.10), rgba(95,255,224,0.02));
+  border: 2px solid rgba(95,255,224,0.30);
+  box-shadow: 0 0 24px rgba(95,255,224,0.15) inset;
+  pointer-events: none;
+  touch-action: none;
+}
+#joystick-stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  margin-top: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--neon-teal), #1d6e63);
+  box-shadow: 0 0 18px rgba(95,255,224,0.7);
+  transition: transform 0.05s linear;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: max(12px, env(safe-area-inset-top)) 12px 12px 12px;
+}
+#hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+#hud-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--neon-teal);
+  text-shadow: 0 0 8px rgba(95,255,224,0.6);
+}
+#hud-kills {
+  color: var(--neon-orange);
+  text-shadow: 0 0 8px rgba(255,138,61,0.6);
+}
+.hud-btn {
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(11,10,26,0.6);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+#hud-bars {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bar {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.15s ease-out;
+}
+.bar-fill.hp { background: linear-gradient(90deg, #ff3a4f, #ff8a8a); }
+.bar-fill.xp { background: linear-gradient(90deg, #2bd4b8, #5fffe0); }
+.bar-label {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 4px rgba(0,0,0,0.8);
+}
+
+/* ---------- Overlays / Menus ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  background: rgba(11,10,26,0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 24px;
+}
+
+.title { text-align: center; }
+.title-main {
+  font-size: clamp(40px, 12vw, 76px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet), var(--neon-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 20px rgba(157,107,255,0.5));
+}
+.title-sub {
+  font-size: clamp(14px, 4vw, 20px);
+  letter-spacing: 8px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(320px, 80vw);
+}
+.primary-btn, .ghost-btn {
+  padding: 16px 22px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.08s ease, box-shadow 0.2s ease;
+}
+.primary-btn {
+  background: linear-gradient(135deg, var(--neon-teal), var(--neon-violet));
+  color: #0b0a1a;
+  box-shadow: 0 8px 24px rgba(157,107,255,0.4), 0 0 0 1px rgba(255,255,255,0.1) inset;
+}
+.primary-btn:active { transform: scale(0.97); }
+.ghost-btn {
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.ghost-btn:active { transform: scale(0.97); }
+
+.menu-footer {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  color: var(--neon-orange);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(26,21,48,0.95), rgba(11,10,26,0.95));
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 22px;
+  padding: 24px;
+  width: min(420px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.panel.wide { width: min(560px, 95vw); }
+.panel h2 {
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+.panel p.muted { text-align: center; color: var(--muted); font-size: 13px; }
+
+#levelup-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.upgrade-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  color: var(--text);
+  transition: border-color 0.15s, transform 0.08s;
+}
+.upgrade-card:active { transform: scale(0.98); }
+.upgrade-card.fire { border-color: rgba(255,138,61,0.6); }
+.upgrade-card.water { border-color: rgba(95,255,224,0.6); }
+.upgrade-card.earth { border-color: rgba(157,107,255,0.6); }
+.upgrade-card.air { border-color: rgba(255,93,190,0.6); }
+.upgrade-name { font-weight: 800; font-size: 15px; }
+.upgrade-desc { color: var(--muted); font-size: 12px; line-height: 1.4; }
+
+#result-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  font-size: 14px;
+}
+#result-stats .label { color: var(--muted); }
+#result-stats .val { text-align: right; font-weight: 700; }
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#haven-spirits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.spirit-card {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.08s, border-color 0.15s;
+}
+.spirit-card:active { transform: scale(0.97); }
+.spirit-card.selected { border-color: var(--neon-teal); box-shadow: 0 0 16px rgba(95,255,224,0.4); }
+.spirit-card.locked { opacity: 0.45; }
+.spirit-emblem {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+}
+.spirit-card.fire .spirit-emblem { background: radial-gradient(circle, #ff8a3d, #6b2400); box-shadow: 0 0 24px rgba(255,138,61,0.6); }
+.spirit-card.water .spirit-emblem { background: radial-gradient(circle, #5fffe0, #006b5e); box-shadow: 0 0 24px rgba(95,255,224,0.6); }
+.spirit-card.earth .spirit-emblem { background: radial-gradient(circle, #9d6bff, #2a006b); box-shadow: 0 0 24px rgba(157,107,255,0.6); }
+.spirit-card.air .spirit-emblem { background: radial-gradient(circle, #ff5dbe, #6b0040); box-shadow: 0 0 24px rgba(255,93,190,0.6); }
+.spirit-name { font-weight: 800; font-size: 14px; }
+.spirit-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+@media (min-width: 900px) {
+  .joystick { width: 180px; height: 180px; }
+  #joystick-stick { width: 76px; height: 76px; margin-left: -38px; margin-top: -38px; }
+}

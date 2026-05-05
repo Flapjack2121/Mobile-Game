@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SoulBound — Icon Generator</title>
+<style>
+  body { font-family: system-ui; background: #0b0a1a; color: #f4f1ff; padding: 24px; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; margin: 16px 0; }
+  canvas { background: #000; border-radius: 16px; }
+  button { padding: 10px 16px; border-radius: 10px; border: 1px solid #fff3; background: #1d1840; color: #fff; cursor: pointer; font-weight: 700; }
+  p { color: #9a93b8; max-width: 640px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <h1>SoulBound — Icon Generator</h1>
+  <p>This page rasterizes <code>../assets/icon.svg</code> into the icon PNGs the PWA manifest needs. Click each button to download. Drop the resulting files into <code>../assets/</code>.</p>
+
+  <div class="row">
+    <div>
+      <h3>192×192 (icon-192.png)</h3>
+      <canvas id="c192" width="192" height="192"></canvas><br><br>
+      <button data-id="c192" data-name="icon-192.png">Download</button>
+    </div>
+    <div>
+      <h3>512×512 (icon-512.png)</h3>
+      <canvas id="c512" width="512" height="512"></canvas><br><br>
+      <button data-id="c512" data-name="icon-512.png">Download</button>
+    </div>
+    <div>
+      <h3>1024×1024 (Play Store feature)</h3>
+      <canvas id="c1024" width="1024" height="1024"></canvas><br><br>
+      <button data-id="c1024" data-name="icon-1024.png">Download</button>
+    </div>
+  </div>
+
+<script>
+async function loadSvgImage(url) {
+  const res = await fetch(url);
+  const svgText = await res.text();
+  const blob = new Blob([svgText], { type: "image/svg+xml" });
+  const objUrl = URL.createObjectURL(blob);
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  await new Promise((resolve, reject) => {
+    img.onload = resolve;
+    img.onerror = reject;
+    img.src = objUrl;
+  });
+  return img;
+}
+
+function draw(canvas, img) {
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+}
+
+(async () => {
+  const img = await loadSvgImage("../assets/icon.svg");
+  for (const id of ["c192", "c512", "c1024"]) {
+    draw(document.getElementById(id), img);
+  }
+})();
+
+document.querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const canvas = document.getElementById(btn.dataset.id);
+    canvas.toBlob(blob => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = btn.dataset.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, "image/png");
+  });
+});
+</script>
+</body>
+</html>

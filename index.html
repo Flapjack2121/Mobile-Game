@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0a1a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SoulBound: Alchemy Survivors</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Touch joystick -->
+    <div id="joystick-base" class="joystick hidden">
+      <div id="joystick-stick"></div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="hud-top">
+        <div id="hud-time">00:00</div>
+        <div id="hud-kills">Kills: 0</div>
+        <button id="btn-pause" class="hud-btn" aria-label="Pause">II</button>
+      </div>
+      <div id="hud-bars">
+        <div id="hp-bar" class="bar"><div class="bar-fill hp"></div><span class="bar-label">HP</span></div>
+        <div id="xp-bar" class="bar"><div class="bar-fill xp"></div><span class="bar-label">LV 1</span></div>
+      </div>
+    </div>
+
+    <!-- Main menu -->
+    <div id="main-menu" class="overlay">
+      <div class="title">
+        <div class="title-main">SoulBound</div>
+        <div class="title-sub">Alchemy Survivors</div>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-play" class="primary-btn">Begin Run</button>
+        <button id="btn-haven" class="ghost-btn">Soul Haven</button>
+        <button id="btn-summon" class="ghost-btn">Summon Spirit</button>
+      </div>
+      <div class="menu-footer">
+        <span id="footer-currency">0 Soul Shards</span>
+      </div>
+    </div>
+
+    <!-- Pause menu -->
+    <div id="pause-menu" class="overlay hidden">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button id="btn-resume" class="primary-btn">Resume</button>
+        <button id="btn-quit" class="ghost-btn">Abandon Run</button>
+      </div>
+    </div>
+
+    <!-- Level up menu -->
+    <div id="levelup-menu" class="overlay hidden">
+      <div class="panel">
+        <h2>Level Up!</h2>
+        <p class="muted">Choose an upgrade</p>
+        <div id="levelup-choices"></div>
+      </div>
+    </div>
+
+    <!-- Victory / defeat -->
+    <div id="result-menu" class="overlay hidden">
+      <div class="panel">
+        <h2 id="result-title">Run Complete</h2>
+        <div id="result-stats"></div>
+        <div class="result-actions">
+          <button id="btn-double" class="primary-btn">Watch Ad: 2x Loot</button>
+          <button id="btn-share" class="ghost-btn">Share Highlight</button>
+          <button id="btn-return" class="ghost-btn">Return to Haven</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Haven -->
+    <div id="haven-menu" class="overlay hidden">
+      <div class="panel wide">
+        <h2>Soul Haven</h2>
+        <div id="haven-spirits"></div>
+        <button id="btn-haven-back" class="ghost-btn">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
